@@ -1,0 +1,29 @@
+# The motivating example: all indoor golf simulators in the US and Indonesia.
+# Run:
+#   placeharvest fetch  --profile examples/golf_us_id.yaml --region indonesia --dry-run
+#   placeharvest fetch  --profile examples/golf_us_id.yaml --region indonesia --out data/raw/id.ndjson
+#   placeharvest filter --profile examples/golf_us_id.yaml --in data/raw/id.ndjson --out data/filtered/id.ndjson
+#   placeharvest report --in data/filtered/id.ndjson --csv-dir data/exports/id
+
+regions:
+  us: examples/regions/us.yaml
+  indonesia: examples/regions/indonesia.yaml
+
+queries:
+  default:
+    - "golf simulator"
+    - "indoor golf"
+    - "golf lounge"
+  indonesia:  # extra Indonesian-language terms, merged with default for region 'indonesia'
+    - "simulator golf"
+    - "golf indoor"
+
+filter:
+  mode: api
+  provider: anthropic
+  model: claude-sonnet-4-6
+  batch_size: 50
+  target: >-
+    indoor golf simulator venues — businesses with screen-and-sensor simulator
+    bays customers can play on (Trackman, Full Swing, GolfZon, etc.); exclude
+    outdoor courses, plain driving ranges, mini golf, and equipment shops

@@ -1,0 +1,12 @@
+name: indonesia
+# Indonesia archipelago bounding box (Sumatra through Papua). Much sparser than
+# the US for most niche queries, so it's the recommended cheap end-to-end test
+# before the expensive US run.
+bbox:
+  south: -11.0
+  west: 95.0
+  north: 6.0
+  east: 141.0
+tile_radius_km: 40
+language_code: id
+region_code: ID

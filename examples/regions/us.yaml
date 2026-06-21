@@ -1,0 +1,12 @@
+name: us
+# Continental US bounding box (excludes AK/HI/territories — add separate tiles
+# for those if needed). Coarse national grid; dense metros are reached via
+# adaptive subdivision when a tile saturates.
+bbox:
+  south: 24.5
+  west: -124.8
+  north: 49.4
+  east: -66.9
+tile_radius_km: 40
+language_code: en
+region_code: US
